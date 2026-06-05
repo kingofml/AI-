@@ -1,10 +1,12 @@
 import type { TemplateModule, TemplateMeta } from './types';
 import { modern } from './modern/metadata';
 import { classic } from './classic/metadata';
+import { minimal } from './minimal/metadata';
 
 const registry: Record<string, TemplateModule> = {
   modern,
   classic,
+  minimal,
 };
 
 export function getTemplate(id: string): TemplateModule | undefined {
