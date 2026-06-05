@@ -88,7 +88,7 @@ export function MinimalPDFDocument({ data, customization }: MinimalPDFProps) {
 
   return (
     <Document>
-      <Page size="A4" style={styles.page}>
+      <Page size="A4" style={styles.page} wrap={false}>
         {/* Header */}
         <View style={styles.headerCenter}>
           <Text style={styles.name}>{personalInfo.fullName || '姓名'}</Text>

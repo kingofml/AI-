@@ -329,7 +329,7 @@ export function ClassicPDFDocument({ data, customization }: ClassicPDFProps) {
 
   return (
     <Document>
-      <Page size="A4" style={styles.page}>
+      <Page size="A4" style={styles.page} wrap={false}>
         {/* ─── HEADER ─── */}
         {customization.showPhoto && (
           <View style={styles.photoContainer}>

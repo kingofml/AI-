@@ -371,7 +371,7 @@ export function ModernPDFDocument({ data, customization }: ModernPDFProps) {
 
   return (
     <Document>
-      <Page size="A4" style={styles.page}>
+      <Page size="A4" style={styles.page} wrap={false}>
         <View style={styles.container}>
           {/* ─── LEFT SIDEBAR ─── */}
           <View style={styles.sidebar}>

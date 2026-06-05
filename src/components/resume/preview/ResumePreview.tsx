@@ -1,9 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useResumeStore } from '@/store/resume-store';
 import { getTemplate } from '@/templates/registry';
-import { cn } from '@/lib/utils/cn';
 
 export default function ResumePreview() {
   const resume = useResumeStore((s) => s.resume);
@@ -11,18 +10,20 @@ export default function ResumePreview() {
   const customization = useResumeStore((s) => s.customization);
 
   const template = getTemplate(templateId);
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.9);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     const calcScale = () => {
-      // A4 宽度 210mm ≈ 794px at 96dpi
-      const a4Width = 794;
-      const container = document.getElementById('preview-wrapper');
-      if (!container) { setScale(0.9); return; }
-      const w = container.clientWidth - 32; // 16px padding on each side
-      setScale(Math.min(0.95, w / a4Width));
+      const el = wrapperRef.current;
+      if (!el) { setScale(0.9); return; }
+      const w = el.clientWidth - 32;
+      setScale(Math.min(0.95, Math.max(0.35, w / 794)));
     };
-    calcScale();
+    // Delay first calc so DOM is painted
+    requestAnimationFrame(calcScale);
     window.addEventListener('resize', calcScale);
     return () => window.removeEventListener('resize', calcScale);
   }, []);
@@ -39,8 +40,19 @@ export default function ResumePreview() {
 
   return (
     <div className="flex items-start justify-center w-full py-4">
-      <div id="preview-wrapper" className="flex items-start justify-center w-full max-w-[850px] px-4">
-        <div className="origin-top" style={{ transform: `scale(${scale})` }}>
+      <div
+        ref={wrapperRef}
+        className="flex items-start justify-center w-full px-4"
+        style={{ minWidth: 300 }}
+      >
+        <div
+          className="origin-top"
+          style={{
+            transform: `scale(${scale})`,
+            opacity: mounted ? 1 : 0,
+            transition: 'opacity 0.15s',
+          }}
+        >
           <PreviewComponent data={resume} customization={customization} />
         </div>
       </div>
