@@ -127,7 +127,8 @@ src/
 │   ├── pdf/
 │   │   └── register-fonts.ts         # 中文字体注册
 │   └── utils/
-│       └── cn.ts                     # clsx + tailwind-merge
+│       ├── cn.ts                     # clsx + tailwind-merge
+│       └── validation.ts            # 表单校验工具（邮箱/手机/必填/日期）
 ├── store/
 │   └── resume-store.ts               # Zustand store（9 section CRUD + persist）
 ├── templates/
@@ -169,9 +170,11 @@ src/
 
 - 所有数据保存在浏览器 localStorage 中，不会上传到服务器
 - AI 功能需要有效的 DeepSeek API Key
+- PDF 导出固定为单页 A4，3 个模板均已设置 `wrap={false}` 防止内容溢出分页
 - `@react-pdf/renderer` 不支持 CSS Grid、flexbox wrap、gap、Tailwind，须用 inline Style 对象
 - 中文字体 Noto Sans SC（约 10MB）用于 PDF 导出
 - SSR hydration 已处理：默认数据使用空数组避免服务端/客户端 ID 不匹配
+- 拖拽排序使用原生 HTML5 Drag and Drop API，仅 GripVertical 手柄可触发拖拽
 
 ## 📄 License
 
